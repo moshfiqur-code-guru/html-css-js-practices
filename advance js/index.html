@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section>
+        <div class="header">
+            <h3>API calling example</h3>
+            <div><button id="addnew" onclick="addNew()">add new</button></div>
+        </div>
+        <div class="product table">
+            <span class="loader"></span>
+            <table border="1" class="table">
+                <thead>
+                    <tr>
+                        <th>Serial</th>
+                        <th>Image</th>
+                        <th>title</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th id="action">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="productTable">
+
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+
+
+
+
+
+    <script src="script.js"></script>
+    <script src="api.js"></script>
+    <script src="product.js"></script>
+
+</body>
+
+</html>
