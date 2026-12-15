@@ -39,11 +39,22 @@ function APIrequest() {
             .catch(error => console.log(error));
     }
 
+    function createUser(data) {
+        return fetch('http://localhost:5050/users', {
+            method: 'POST',
+            body: JSON.stringify(data),
+            headers: {
+                'Content-type': 'application/json; charset=UTF-8',
+            },
+        })
+    }
 
 
-    return { getProducts, deletePost, savePost, getUser }
+
+    return { getProducts, deletePost, savePost, createUser }
 }
 
 const api_request = APIrequest();
 
-api_request.getUser().then(response => console.log(response));  
+// api_request.getUser().then(response => console.log(response));
+
