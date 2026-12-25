@@ -73,7 +73,7 @@
 
         <!-- Stat cards -->
         <div class="row g-3 mb-4">
-          <div class="col-12 col-md-4">
+          <div class="col-12 col-md-3">
             <div class="stat-card">
               <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
               <div>
@@ -82,7 +82,7 @@
               </div>
             </div>
           </div>
-          <div class="col-12 col-md-4">
+          <div class="col-12 col-md-3">
             <div class="stat-card">
               <div class="stat-icon"><i class="bi bi-person-check-fill"></i></div>
               <div>
@@ -91,12 +91,21 @@
               </div>
             </div>
           </div>
-          <div class="col-12 col-md-4">
+          <div class="col-12 col-md-3">
             <div class="stat-card">
               <div class="stat-icon"><i class="bi bi-person-dash-fill"></i></div>
               <div>
                 <div class="stat-label">Inactive Users</div>
                 <div class="stat-number" id="statInactive">0</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="bi bi-shield-fill-check"></i></div>
+              <div>
+                <div class="stat-label">Administrator</div>
+                <div class="stat-number" id="statAdmin">0</div>
               </div>
             </div>
           </div>
@@ -122,10 +131,10 @@
                   <th>Name</th>
                   <th>Phone</th>
                   <th>Email</th>
-                  <th>Address</th>
                   <th>Role</th>
                   <th>Status</th>
                   <th>Created</th>
+                  <th>Updated</th>
                   <th class="text-end">Actions</th>
                 </tr>
               </thead>
@@ -217,11 +226,11 @@
     </div>
   </div>
 
-  <!-- Small success message (toast) -->
+  <!-- message toast -->
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="successToast" class="toast align-items-center text-bg-success border-0" role="alert">
+    <div id="toast" class="toast align-items-center border-0" role="alert">
       <div class="d-flex">
-        <div class="toast-body" id="toastText">User added.</div>
+        <div class="toast-body" id="toastText"> </div>
         <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
       </div>
     </div>

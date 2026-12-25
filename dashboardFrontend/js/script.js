@@ -9,15 +9,31 @@ addUserBtn.addEventListener("click", () => {
     userModal.show();
 });
 
-userForm.addEventListener("submit", (event) => {
+userForm.addEventListener("submit", async (event) => {
+    try {
     event.preventDefault();
     const fromData = new FormData(userForm);
     const data = Object.fromEntries(fromData.entries());
-    userAPI.create(data);
+    await userAPI.create(data);
     console.log(data);
     userModal.hide();
     loadUsers();
-})
+    showToast("User created successfully", "success");
+    } catch (error) {
+    showToast("Failed to create user", "danger");
+    }
+});
+
+const deleteUser = async (button) => {
+    try {
+        console.log(button.dataset.id);
+        await userAPI.deleteById(button.dataset.id);
+        showToast("User deleted successfully", "info");
+        loadUsers();
+    } catch (error) {
+        showToast("Failed to delete user", "danger");
+    } 
+}
 
 const renderUsers = (users) => {
     if (!users.length) {
@@ -28,21 +44,22 @@ const renderUsers = (users) => {
         return;
     }
     userTableBody.innerHTML = users.map(user=>{
-        const date = user.createdAt ? new Date(user.createdAt).toLocaleDateString() : "--";
+        const createdAt = user.createdAt ? new Date(user.createdAt).toLocaleDateString() : "--";
+        const updatedAt = user.updatedAt ? new Date(user.updatedAt).toLocaleDateString() : "--";
         return `
                 <tr>
                 <td>${user.firstName} ${user.lastName}</td>
                 <td>${user.phone}</td>
                 <td>${user.email}</td>
-                <td>${user.address}</td>
                 <td>${user.role}</td>
                 <td>${user.status}</td>  
-                <td>${date}</td>
+                <td>${createdAt}</td>
+                <td>${updatedAt}</td>
                 <td class="text-end">
                     <button class="btn btn-sm btn-outline-secondary">
                         <i class="bi bi-arrow-repeat"></i>
                     </button>
-                    <button class="btn btn-sm btn-outline-danger">
+                    <button onclick="deleteUser(this)" data-id="${user._id}" class="btn btn-sm btn-outline-danger">
                         <i class="bi bi-trash"></i>
                     </button>
                 </td>
@@ -60,11 +77,41 @@ const loadUsers = async () => {
     try{
         const users = await userAPI.getAll();
         renderUsers(users.data);
+        loadUserStats()
     } catch (error) {
-
+        showToast("Failed to load users", "danger");
     }
 }
 
+const loadUserStats = async () => {
+    try{
+        const { data } = await userAPI.getStats();
+        document.getElementById("statTotal").textContent = data.totalUsers;
+        document.getElementById("statActive").textContent = data.activeUsers;
+        document.getElementById("statInactive").textContent = data.inactiveUsers;
+        document.getElementById("statAdmin").textContent = data.adminUsers;
+
+        document.getElementById("showingText").textContent = `Showing ${data.totalUsers} users`;
+
+    } catch (error) {
+        showToast("Failed to load user stats", "danger");
+    }
+}
+
+function showToast(message, type) {
+    const toastElement = document.getElementById("toast");
+        toastElement.classList.remove(
+        "text-bg-success",
+        "text-bg-danger",
+        "text-bg-warning",
+        "text-bg-info",
+        "text-bg-primary"
+    );
+    toastElement.classList.add(`text-bg-${type}`);
+    document.getElementById("toastText").textContent = message;
+    const toast = bootstrap.Toast.getOrCreateInstance(toastElement);
+    toast.show();
+}
 
 const deleteAllUser = async () => {
     try{
@@ -75,5 +122,6 @@ const deleteAllUser = async () => {
     }
 }
 
+loadUserStats();
 loadUsers();
 // deleteAllUser();

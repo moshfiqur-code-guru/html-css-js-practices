@@ -14,7 +14,9 @@ const apiReq = async (endpoint, options) => {
 const userAPI = {
     create: (data) => apiReq("users", { method: 'POST', body: JSON.stringify(data) }),
     getAll: () => apiReq("users", { method: 'GET' }),
-    deleteAll: () => apiReq("users", { method: 'DELETE' })
+    getStats: () => apiReq("users/stats", { method: 'GET' }),
+    deleteAll: () => apiReq("users", { method: 'DELETE' }),
+    deleteById: (id) => apiReq("users/" + id, { method: 'DELETE' }),
 }
 
 
