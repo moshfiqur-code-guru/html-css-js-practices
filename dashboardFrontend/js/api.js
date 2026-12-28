@@ -13,9 +13,11 @@ const apiReq = async (endpoint, options) => {
 
 const userAPI = {
     create: (data) => apiReq("users", { method: 'POST', body: JSON.stringify(data) }),
-    getAll: () => apiReq("users", { method: 'GET' }),
+    getAll: (page = 1, limit = 10, search = "", sortBy = "createdAt", sortOrder = "desc") => apiReq(`users?page=${page}&limit=${limit}&search=${search}&sortBy=${sortBy}&sortOrder=${sortOrder}`, { method: 'GET' }),
     getStats: () => apiReq("users/stats", { method: 'GET' }),
     deleteAll: () => apiReq("users", { method: 'DELETE' }),
+    editById: (id) => apiReq("users/" + id, { method: 'GET' }),
+    updateById: (id, data) => apiReq("users/" + id, { method: 'PATCH', body: JSON.stringify(data) }),
     deleteById: (id) => apiReq("users/" + id, { method: 'DELETE' }),
 }
 

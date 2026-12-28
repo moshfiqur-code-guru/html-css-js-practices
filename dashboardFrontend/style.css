@@ -208,8 +208,111 @@ body {
   border-radius: 12px;
 }
 
+.delete-confirm-dialog {
+  max-width: 420px;
+}
+
+.delete-confirm-card {
+  align-items: center;
+  padding: 32px 28px 24px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .18);
+}
+
+.delete-confirm-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: #fff1f2;
+  color: #e11d48;
+  font-size: 1.4rem;
+}
+
+.delete-confirm-title {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.delete-confirm-copy {
+  max-width: 310px;
+  margin: 0;
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.6;
+}
+
+.delete-confirm-actions {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.delete-confirm-actions .btn {
+  flex: 1;
+  min-height: 42px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.delete-cancel-btn {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.delete-cancel-btn:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.delete-submit-btn {
+  background: #e11d48;
+  border-color: #e11d48;
+}
+
+.delete-submit-btn:hover {
+  background: #be123c;
+  border-color: #be123c;
+}
+
+@media (max-width: 420px) {
+  .delete-confirm-card {
+    padding: 28px 20px 20px;
+  }
+
+  .delete-confirm-actions {
+    flex-direction: column-reverse;
+  }
+}
+
 .form-control:focus,
 .form-select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 .2rem rgba(79, 70, 229, .15);
+}
+
+.sort-menu {
+  width: 320px;
+}
+
+.sort-group {
+  background: #f1f1f1;
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.sort-option {
+  border: 1px solid transparent;
+}
+
+.btn-check:checked + .sort-option {
+  background: #fff;
+  border-color: #ddd;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  font-weight: 600;
 }
